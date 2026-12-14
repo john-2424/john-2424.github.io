@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrikrishna Rajule</title>
+<meta name="description" content="Shrikrishna (Krishna) Rajule: robot learning and perception for manipulation, vision-language-action models on robots, and the data and evaluation behind them.">
+<link rel="canonical" href="https://shrikrishna-rajule.me/">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5c5c66; --line:#e4e1da; --accent:#1f5fa8; --card:#ffffff;
+  --max:760px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121316; --fg:#ececf0; --muted:#a3a3ad; --line:#2a2c31; --accent:#7fb0ee; --card:#191b1f; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:var(--max);margin:0 auto;padding:48px 16px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+.avatar{width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);font-size:34px;font-weight:600;color:var(--muted);overflow:hidden}
+.avatar img{font-size:13px;font-weight:400;text-align:center}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.thesis{font-size:20px;line-height:1.45;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:0 0 36px}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--line);padding-bottom:6px;margin:40px 0 16px}
+.item{margin:0 0 20px}
+.item h3{font-size:17px;margin:0 0 4px}
+.item p{margin:0}
+.item p + p{margin-top:8px}
+.meta{color:var(--muted);font-size:15px}
+p{overflow-wrap:break-word}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{margin:0 0 12px}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:520px){ main{padding-top:32px} h1{font-size:26px} .thesis{font-size:18px} }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="avatar"><img src="photo.jpg" alt="Shrikrishna Rajule" width="112" height="112"></div>
+  <div>
+    <h1>Shrikrishna (Krishna) Rajule</h1>
+    <p class="sub">M.S.E. Autonomy, Purdue University (expected May 2027) · Graduate Researcher, IDEAS Lab</p>
+    <nav class="links" aria-label="Links">
+      <a href="mailto:srajule@purdue.edu">Email</a>
+      <a href="https://www.linkedin.com/in/shrikrishna-rajule-2101a414b/">LinkedIn</a>
+      <a href="https://github.com/john-2424">GitHub</a>
+      <a href="https://orcid.org/0009-0004-7144-0967">ORCID</a>
+      <a href="cv.pdf">CV (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<p class="thesis">I want robots to learn manipulation from what they see and feel, and to know when they are getting it wrong.</p>
+
+<h2>About</h2>
+<p>I'm a graduate researcher in autonomy. My main interest is perception for manipulation and robot learning: what a robot needs to see and feel to learn a task, and how imitation and reinforcement learning can turn that into a policy that works reliably. My first-author paper found that a learned dense SLAM system could be lost in low light while every health signal read normal, and proposed a detector for it that needs no ground truth. Before graduate school I spent more than four years at Accenture, about two of them building production GenAI and agent systems.</p>
+
+<h2>Research</h2>
+<p>My research interests, in order:</p>
+<ol>
+  <li><strong>Perception for manipulation and robot learning.</strong> Robot actions learned from human video, policies that use touch and force, and imitation and reinforcement learning that make a policy reliable on a real robot.</li>
+  <li><strong>Big models acting on robots.</strong> Vision-language-action policies that hold up under new cameras and scenes, reason about 3D geometry, and keep improving after deployment; and how a slow reasoning model and a fast policy should split the work.</li>
+  <li><strong>Data, world models and evaluation.</strong> Which robot data improves a policy, world models that stay physically faithful, and tests that predict real-world results.</li>
+</ol>
+<p>What links my work so far to these questions is reliability: a learned part of a robot can be confidently wrong while everything looks normal. My first paper showed that for SLAM in the dark, and I want manipulation policies that can tell when they are failing.</p>
+
+<h2>Research projects</h2>
+<div class="item">
+  <h3>Silent failure of learned SLAM in the dark</h3>
+  <p>Learned dense visual SLAM can fail silently in low light: tracking continues while every health signal reads normal. I studied why and designed a run-time failure detector that needs no ground truth and adds no extra computation. The system runs on a Jetson AGX Orin, and with a co-author I tested it on walks recorded on a Boston Dynamics Spot. First-author paper, <a href="https://arxiv.org/abs/2611.30173">arXiv:2611.30173</a>, under review at ICRA 2027.</p>
+</div>
+<div class="item">
+  <h3>Human-following quadrotor</h3>
+  <p>A quadrotor that follows a walking person using only onboard sensing, with perception sharing one Jetson Orin NX with odometry and planning. I designed and led the follower software through its first flights: YOLO11 detection on TensorRT, tracking, a lock/coast/re-acquire target manager, a standoff planner and command arbitration; Kevin Mathew led the occlusion-reasoning method, the airframe and the odometry and planner integration, and has run the flight program since. It has flown in observe-only tests. Paper (PEEK) in preparation for IEEE RA-L.</p>
+</div>
+<div class="item">
+  <h3>Safety perception for a legged robot</h3>
+  <p class="meta">Jun 2026 - Aug 2026</p>
+  <p>For a Boston Dynamics Spot, I designed and led the Spot version of the team's perception, building on a teammate's wheeled-robot pipeline: it detects, tracks and predicts people and slows or stops the robot at about 10 Hz, running on TensorRT on a Jetson, with a heartbeat that powers the robot off within about 9 s after a process crash (and, by design, on network loss), and a replay harness to test it.</p>
+</div>
+
+<h2>Publications</h2>
+<ul class="plain">
+  <li><strong>S. B. Rajule</strong>, S. Neelamagam, A. Bera, "Confidently Lost: Silent Failure and Edge Deployment of Dense Visual SLAM under Photon Starvation," submitted to IEEE International Conference on Robotics and Automation (ICRA) 2027, <span class="meta">under review</span>. <a href="https://arxiv.org/abs/2611.30173">arXiv:2611.30173</a></li>
+  <li>K. B. Mathew, <strong>S. B. Rajule</strong>, A. U. Abhang, A. Bera, "PEEK: Map Conditioned Occlusion Reasoning for Marker-Free Aerial Human Following," <span class="meta">in preparation for IEEE Robotics and Automation Letters (RA-L)</span>.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="item">
+  <h3>Course projects, Fall 2026 <span class="meta">(in simulation)</span></h3>
+  <p><strong>SmolVLA fine-tuning cache and Jetson deployment</strong> <span class="meta">(ML System Co-Design, individual project)</span>: fine-tuning a vision-language-action robot policy like SmolVLA recomputes a frozen vision encoder at every step; I led a study that cached its output, which cut training time 2.0x and GPU board energy by 54%. Separately, a TensorRT FP16 build of the public SmolVLA checkpoint on a Jetson Orin NX, with precision set explicitly and outputs checked against PyTorch, used 7.3x less GPU time per action chunk than the same exported model run eagerly in PyTorch FP32; TensorRT's default FP16 and the INT8 builds failed the accuracy checks. For both the cached training and the FP16 build that passed, simulated task success was non-inferior at a 3-point margin.</p>
+  <p><strong>Learning from unreliable demonstrations: Factored Intent Bottlenecks</strong> <span class="meta">(Imitation Learning, team of four)</span>: can a robot policy tell reliable demonstrations from bad ones? I designed and led the data pipeline, with which the team recorded 1,820 demonstrations, and co-designed a policy that weighs each demonstration separately on object and destination; a teammate implemented it. It succeeded in 81 of 100 simulated rollouts on object-destination pairings unseen in training; no baseline was trained, so the benefit of weighing is untested.</p>
+</div>
+<ul class="plain">
+  <li><a href="https://github.com/john-2424/cs558rob"><strong>Residual RL for grasping</strong></a> <span class="meta">(Robot Learning)</span>: a PPO residual over a classical planner held 0.46-0.74 grasp success under 2-12 cm perturbation, where the planner alone fell to 0.17.</li>
+  <li><a href="https://github.com/john-2424/me597"><strong>ROS 2 autonomy stack</strong></a> <span class="meta">(Autonomous Systems)</span>: exploration, A*/RRT* planning and object localization; TurtleBot3 labs, Gazebo final project.</li>
+  <li><a href="https://github.com/john-2424/aae59maac"><strong>RL for network connectivity</strong></a> <span class="meta">(Multi-Agent Autonomy and Control)</span>: a PPO policy that reached 87.3% of the SDP optimum, 1.31x the best analytic baseline.</li>
+  <li><a href="https://github.com/john-2424/ece595"><strong>ConvNeXt from scratch</strong></a> <span class="meta">(Deep Learning for Computer Vision)</span>: on small, low-resolution images a ResNet-18 beat the default ConvNeXt-Tiny, and ablations showed a ResNet-style stem closed part of the gap.</li>
+  <li><a href="https://github.com/john-2424/psy392cpai"><strong>RL as a model of revaluation</strong></a> <span class="meta">(Computational Psychology and AI)</span>: a successor-feature fix raised reward-change success from 0.00 to 0.89.</li>
+  <li><a href="https://github.com/winlin12/rl-atari-multigame"><strong>Lifelong RL on Atari</strong></a> <span class="meta">(Reinforcement Learning, Fall 2025, team)</span>: the base of the shared TorchRL PPO framework and the CReLU-PPO variant.</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="item">
+  <h3>Graduate Researcher, IDEAS Lab, Purdue University</h3>
+  <p class="meta">Jan 2026 - present · Advisor: Prof. Aniket Bera</p>
+  <p>Learned models on robots' onboard computers: run-time failure detection for learned SLAM in low light, the follower software for a human-following quadrotor, and safety perception for a legged robot. On these projects I directed AI coding agents to move fast without losing rigor: I set the plan and the pass criteria, reviewed the work, and tested it on the robots alongside my teammates.</p>
+</div>
+<div class="item">
+  <h3>Graduate Research Mentor, Summer Undergraduate Research Fellowships (SURF), Purdue University</h3>
+  <p class="meta">May 2026 - present</p>
+  <p>Mentored an undergraduate researcher on low-light visual SLAM for drones; the student presented at Purdue's 2026 Summer Undergraduate Research Symposium and co-authored an ICRA 2027 submission.</p>
+</div>
+<div class="item">
+  <h3>Data Engineering, Management &amp; Governance Sr. Analyst, Accenture, Bengaluru</h3>
+  <p class="meta">Jun 2021 - Aug 2025 · promoted Sep 2022 and Jun 2024</p>
+  <p>GenAI full-stack developer (Nov 2023 - Aug 2025): built and shipped production LLM agent systems on AWS using hosted LLM APIs, including a GenAI assistant that improved efficiency by about 60% and cut cost by about 20%, and a multi-agent helpdesk assistant. Data engineer (Sep 2022 - Oct 2023): built a job-control framework for a data migration that improved efficiency by about 80%.</p>
+</div>
+<div class="item">
+  <h3>ML/AI Intern, Deterministic Algorithms Lab (Dubverse)</h3>
+  <p class="meta">Feb 2021 - May 2021</p>
+  <p>Trained and optimized Tacotron2 and WaveGlow text-to-speech models for Indian languages.</p>
+</div>
+
+<h2>Education</h2>
+<ul class="plain">
+  <li><strong>Purdue University</strong>: M.S.E., Autonomy / Interdisciplinary Engineering <span class="meta">(expected May 2027)</span></li>
+  <li><strong>PES University, Bengaluru</strong>: B.Tech., Mechanical Engineering, Minor in Computer Science <span class="meta">(2021)</span>; First Class with Distinction</li>
+</ul>
+
+<footer>
+  <p>Graduating May 2027. Working on robot learning, perception and autonomy, edge AI and ML engineering. <a href="mailto:srajule@purdue.edu">srajule@purdue.edu</a></p>
+</footer>
+
+</main>
+</body>
+</html>
