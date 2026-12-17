@@ -83,7 +83,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 </div>
 <div class="item">
   <h3>Human-following quadrotor</h3>
-  <p>A quadrotor that follows a walking person using only onboard sensing, with perception sharing one Jetson Orin NX with odometry and planning. I designed and led the follower software through its first flights: YOLO11 detection on TensorRT, tracking, a lock/coast/re-acquire target manager, a standoff planner and command arbitration; Kevin Mathew led the occlusion-reasoning method, the airframe and the odometry and planner integration, and has run the flight program since. It has flown in observe-only tests. Paper (PEEK) in preparation for IEEE RA-L.</p>
+  <p>A quadrotor that follows a walking person using only onboard sensing, with perception sharing one Jetson Orin NX with odometry and planning. I designed and led the follower software through its first flights: YOLO11 detection on TensorRT, tracking, a lock/coast/re-acquire target manager, a standoff planner and command arbitration; a teammate led the occlusion-reasoning method, the airframe and the odometry and planner integration, and has run the flight program since. It has flown in observe-only tests. Paper (PEEK): manuscript in preparation.</p>
 </div>
 <div class="item">
   <h3>Safety perception for a legged robot</h3>
@@ -94,28 +94,28 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h2>Publications</h2>
 <ul class="plain">
   <li><strong>S. B. Rajule</strong>, S. Neelamagam, A. Bera, "Confidently Lost: Silent Failure and Edge Deployment of Dense Visual SLAM under Photon Starvation," submitted to IEEE International Conference on Robotics and Automation (ICRA) 2027, <span class="meta">under review</span>. <a href="https://arxiv.org/abs/2611.30173">arXiv:2611.30173</a></li>
-  <li>K. B. Mathew, <strong>S. B. Rajule</strong>, A. U. Abhang, A. Bera, "PEEK: Map Conditioned Occlusion Reasoning for Marker-Free Aerial Human Following," <span class="meta">in preparation for IEEE Robotics and Automation Letters (RA-L)</span>.</li>
+  <li>K. B. Mathew, <strong>S. B. Rajule</strong>, A. U. Abhang, A. Bera, "PEEK: Map Conditioned Occlusion Reasoning for Marker-Free Aerial Human Following," <span class="meta">manuscript in preparation</span>.</li>
 </ul>
 
 <h2>Projects</h2>
 <div class="item">
   <h3>Course projects, Fall 2026 <span class="meta">(in simulation)</span></h3>
-  <p><strong>SmolVLA fine-tuning cache and Jetson deployment</strong> <span class="meta">(ML System Co-Design, individual project)</span>: fine-tuning a vision-language-action robot policy like SmolVLA recomputes a frozen vision encoder at every step; I led a study that cached its output, which cut training time 2.0x and GPU board energy by 54%. Separately, a TensorRT FP16 build of the public SmolVLA checkpoint on a Jetson Orin NX, with precision set explicitly and outputs checked against PyTorch, used 7.3x less GPU time per action chunk than the same exported model run eagerly in PyTorch FP32; TensorRT's default FP16 and the INT8 builds failed the accuracy checks. For both the cached training and the FP16 build that passed, simulated task success was non-inferior at a 3-point margin.</p>
-  <p><strong>Learning from unreliable demonstrations: Factored Intent Bottlenecks</strong> <span class="meta">(Imitation Learning, team of four)</span>: can a robot policy tell reliable demonstrations from bad ones? I designed and led the data pipeline, with which the team recorded 1,820 demonstrations, and co-designed a policy that weighs each demonstration separately on object and destination; a teammate implemented it. It succeeded in 81 of 100 simulated rollouts on object-destination pairings unseen in training; no baseline was trained, so the benefit of weighing is untested.</p>
+  <p><a href="https://github.com/john-2424/smolvla-feature-cache-tensorrt"><strong>SmolVLA fine-tuning cache and Jetson deployment</strong></a> <span class="meta">(ML System Co-Design, individual project)</span>: fine-tuning a vision-language-action robot policy like SmolVLA recomputes a frozen vision encoder at every step; I led a study that cached its output, which cut training time 2.0x and GPU board energy by 54%. Separately, a TensorRT FP16 build of the public SmolVLA checkpoint on a Jetson Orin NX, with precision set explicitly and outputs checked against PyTorch, used 7.3x less GPU time per action chunk than the same exported model run eagerly in PyTorch FP32; TensorRT's default FP16 and the INT8 builds failed the accuracy checks. For both the cached training and the FP16 build that passed, simulated task success was non-inferior at a 3-point margin.</p>
+  <p><a href="https://github.com/tristanbrideweser/factored-intent-bottlenecks"><strong>Learning from unreliable demonstrations: Factored Intent Bottlenecks</strong></a> <span class="meta">(Imitation Learning, team of four)</span>: can a robot policy tell reliable demonstrations from bad ones? I designed and led the data pipeline, with which the team recorded 1,820 demonstrations, and co-designed a policy that weighs each demonstration separately on object and destination; a teammate implemented it. It succeeded in 81 of 100 simulated rollouts on object-destination pairings unseen in training; no baseline was trained, so the benefit of weighing is untested.</p>
 </div>
 <ul class="plain">
-  <li><a href="https://github.com/john-2424/cs558rob"><strong>Residual RL for grasping</strong></a> <span class="meta">(Robot Learning)</span>: a PPO residual over a classical planner held 0.46-0.74 grasp success under 2-12 cm perturbation, where the planner alone fell to 0.17.</li>
-  <li><a href="https://github.com/john-2424/me597"><strong>ROS 2 autonomy stack</strong></a> <span class="meta">(Autonomous Systems)</span>: exploration, A*/RRT* planning and object localization; TurtleBot3 labs, Gazebo final project.</li>
-  <li><a href="https://github.com/john-2424/aae59maac"><strong>RL for network connectivity</strong></a> <span class="meta">(Multi-Agent Autonomy and Control)</span>: a PPO policy that reached 87.3% of the SDP optimum, 1.31x the best analytic baseline.</li>
-  <li><a href="https://github.com/john-2424/ece595"><strong>ConvNeXt from scratch</strong></a> <span class="meta">(Deep Learning for Computer Vision)</span>: on small, low-resolution images a ResNet-18 beat the default ConvNeXt-Tiny, and ablations showed a ResNet-style stem closed part of the gap.</li>
-  <li><a href="https://github.com/john-2424/psy392cpai"><strong>RL as a model of revaluation</strong></a> <span class="meta">(Computational Psychology and AI)</span>: a successor-feature fix raised reward-change success from 0.00 to 0.89.</li>
+  <li><a href="https://github.com/john-2424/planner-guided-residual-rl"><strong>Residual RL for grasping</strong></a> <span class="meta">(Robot Learning)</span>: a PPO residual over a classical planner held 0.46-0.74 grasp success under 2-12 cm perturbation, where the planner alone fell to 0.17.</li>
+  <li><a href="https://github.com/john-2424/ros2-turtlebot-autonomy"><strong>ROS 2 autonomy stack</strong></a> <span class="meta">(Autonomous Systems)</span>: exploration, A*/RRT* planning and object localization; TurtleBot3 labs, Gazebo final project.</li>
+  <li><a href="https://github.com/john-2424/spectral-gap-rl"><strong>RL for network connectivity</strong></a> <span class="meta">(Multi-Agent Autonomy and Control)</span>: a PPO policy that reached 87.3% of the SDP optimum, 1.31x the best analytic baseline.</li>
+  <li><a href="https://github.com/john-2424/convnext-cifar10-ablations"><strong>ConvNeXt from scratch</strong></a> <span class="meta">(Deep Learning for Computer Vision)</span>: on small, low-resolution images a ResNet-18 beat the default ConvNeXt-Tiny, and ablations showed a ResNet-style stem closed part of the gap.</li>
+  <li><a href="https://github.com/john-2424/rl-revaluation-probe"><strong>RL as a model of revaluation</strong></a> <span class="meta">(Computational Psychology and AI)</span>: a successor-feature fix raised reward-change success from 0.00 to 0.89.</li>
   <li><a href="https://github.com/winlin12/rl-atari-multigame"><strong>Lifelong RL on Atari</strong></a> <span class="meta">(Reinforcement Learning, Fall 2025, team)</span>: the base of the shared TorchRL PPO framework and the CReLU-PPO variant.</li>
 </ul>
 
 <h2>Experience</h2>
 <div class="item">
   <h3>Graduate Researcher, IDEAS Lab, Purdue University</h3>
-  <p class="meta">Jan 2026 - present · Advisor: Prof. Aniket Bera</p>
+  <p class="meta">Jan 2026 - present · Advisor: Dr. Aniket Bera</p>
   <p>Learned models on robots' onboard computers: run-time failure detection for learned SLAM in low light, the follower software for a human-following quadrotor, and safety perception for a legged robot. On these projects I directed AI coding agents to move fast without losing rigor: I set the plan and the pass criteria, reviewed the work, and tested it on the robots alongside my teammates.</p>
 </div>
 <div class="item">
